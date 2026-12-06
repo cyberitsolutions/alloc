@@ -282,7 +282,7 @@ class transaction extends db_entity
             $_FORM["endDate"] = date("Y-m-d", mktime(1, 1, 1, date("m", $t)+1, 1, date("Y", $t)));
         }
 
-        $_FORM["sortTransactions"] or $_FORM["sortTransactions"] = "transactionDate";
+        in_array($_FORM["sortTransactions"], array("transactionDate", "transactionSortDate")) or $_FORM["sortTransactions"] = "transactionDate";
 
         if ($_FORM["sortTransactions"] == "transactionSortDate") {
             $_FORM["sortTransactions"] = "if(transactionModifiedTime,transactionModifiedTime,transactionCreatedTime)";
@@ -339,7 +339,7 @@ class transaction extends db_entity
             $filter = " WHERE ".implode(" AND ", $filter);
         }
 
-        $_FORM["sortTransactions"] or $_FORM["sortTransactions"] = "transactionDate";
+        in_array($_FORM["sortTransactions"], array("transactionDate", "transactionSortDate")) or $_FORM["sortTransactions"] = "transactionDate";
         $order_by = "ORDER BY ".$_FORM["sortTransactions"];
 
 
